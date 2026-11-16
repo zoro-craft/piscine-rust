@@ -102,3 +102,10 @@ $$C = (F - 32) \times \frac{5}{9}$$
 - **`.chars()`:** iterates over Unicode scalar values (`char`), keeping multi-byte characters intact.
 - **`.rev()`:** reverses a double-ended iterator (like `Chars`), yielding elements from back to front.
 - **`.collect()`:** consumes an iterator and builds a new owned collection. It's inferred as `String` from the function's `-> String` return type.
+
+## 14. Ranges & Iterators
+
+- **Ranges (`..` vs. `..=`):** `start..end` excludes `end`. `start..=end` includes `end`. When `start > end` (e.g., `1..=0`), the range is empty (0 elements).
+- **Iterators:** lazy sequences that yield items one by one via `.next()` (`Some(val)` until `None`). They split into lazy adapters (`.rev()`) and eager consumers (`.product()`, `.collect()`).
+- **`.product()`:** consumes an iterator by folding from the multiplicative identity `1` (`1 * a * b...`). It returns `1` for empty ranges (`0!` and `1!`).
+- **`u64` capacity:** needed to hold large factorials like `19!` without overflow. `u32` overflows past `12!`.
