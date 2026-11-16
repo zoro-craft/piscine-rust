@@ -119,3 +119,48 @@ $$F(0) = 0, \quad F(1) = 1, \quad F(n) = F(n-1) + F(n-2)$$
 Closed form (Binet's formula):
 
 $$F(n) = \frac{\varphi^n - \psi^n}{\sqrt{5}}, \quad \varphi = \frac{1 + \sqrt{5}}{2}, \quad \psi = \frac{1 - \sqrt{5}}{2}$$
+
+## 16. Tuples, Structs & Matrix Transposition
+
+### Core Concepts
+
+- **Tuples:** fixed-size, ordered groups of possibly different types `(a, b)`. Read them with dot indexing (`t.0`, `t.1`) or destructuring (`let (a, b) = t;`).
+- **Tuple structs:** named wrappers around unnamed fields (`struct Matrix(...)`). They create a distinct custom type rather than a raw tuple alias.
+- **Nested field visibility:** struct fields are private by default. External callers can only construct or read a `pub struct` if its inner fields are also `pub`.
+- **Nested tuple indexing:** write `m.0 .0` or `(m.0).0`. Plain `m.0.0` is parsed as a float literal `0.0`.
+- **Traits & `#[derive(...)]`:** traits define shared behavior (like Go interfaces). `#[derive(Debug, PartialEq, Eq)]` tells the compiler to generate `{:?}` formatting and `==` / `!=` automatically.
+- **Transposition:** swap rows and columns along the diagonal: `((a, b), (c, d))` $\rightarrow$ `((a, c), (b, d))`.
+
+### Quick Syntax Reference
+
+Tuple:
+
+```rust
+let t: (i32, i32) = (1, 3);
+let single = (5,); // trailing comma required for 1-element tuple
+```
+
+Classic struct (named fields):
+
+```rust
+pub struct Point {
+    pub x: i32,
+    pub y: i32,
+}
+let p = Point { x: 1, y: 2 };
+```
+
+Tuple struct (unnamed fields):
+
+```rust
+#[derive(Debug, PartialEq, Eq)]
+pub struct Matrix(pub (i32, i32), pub (i32, i32));
+let m = Matrix((1, 3), (4, 5));
+```
+
+Unit struct (no fields):
+
+```rust
+pub struct Marker;
+let m = Marker;
+```
