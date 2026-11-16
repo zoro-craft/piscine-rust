@@ -109,3 +109,13 @@ $$C = (F - 32) \times \frac{5}{9}$$
 - **Iterators:** lazy sequences that yield items one by one via `.next()` (`Some(val)` until `None`). They split into lazy adapters (`.rev()`) and eager consumers (`.product()`, `.collect()`).
 - **`.product()`:** consumes an iterator by folding from the multiplicative identity `1` (`1 * a * b...`). It returns `1` for empty ranges (`0!` and `1!`).
 - **`u64` capacity:** needed to hold large factorials like `19!` without overflow. `u32` overflows past `12!`.
+
+## 15. Fibonacci Formula
+
+Recurrence:
+
+$$F(0) = 0, \quad F(1) = 1, \quad F(n) = F(n-1) + F(n-2)$$
+
+Closed form (Binet's formula):
+
+$$F(n) = \frac{\varphi^n - \psi^n}{\sqrt{5}}, \quad \varphi = \frac{1 + \sqrt{5}}{2}, \quad \psi = \frac{1 - \sqrt{5}}{2}$$
