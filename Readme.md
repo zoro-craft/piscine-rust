@@ -95,3 +95,10 @@ $$C = (F - 32) \times \frac{5}{9}$$
 
 - **`pub`:** exposes functions in `src/lib.rs` to callers.
 - **`{:?}`:** Debug formatting, required to print collections like `Vec`.
+
+## 13. UTF-8 & Strings
+
+- **UTF-8 & no direct indexing (`input[i]`):** Rust strings are UTF-8, so characters vary in byte size (`'a'` = 1 byte, `'á'` = 2 bytes). Indexing by byte is disallowed to prevent splitting multi-byte characters.
+- **`.chars()`:** iterates over Unicode scalar values (`char`), keeping multi-byte characters intact.
+- **`.rev()`:** reverses a double-ended iterator (like `Chars`), yielding elements from back to front.
+- **`.collect()`:** consumes an iterator and builds a new owned collection. It's inferred as `String` from the function's `-> String` return type.
