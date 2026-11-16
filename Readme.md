@@ -49,3 +49,37 @@ pub fn sum(a: u8, b: u8) -> u8 {
 ## 5. Formula: Fahrenheit to Celsius
 
 $$C = (F - 32) \times \frac{5}{9}$$
+
+## 6. Mutability (`let` vs `let mut`)
+
+- **`let x`:** immutable (read-only) by default.
+- **`let mut x`:** unlocks write permission, so you can reassign `x` or change its contents in place.
+
+## 7. Ownership & Scope
+
+- Every value has exactly one owner at a time.
+- When the owner goes out of scope (`}`), Rust automatically frees (drops) its memory.
+
+## 8. Passing By Value vs. Borrowing
+
+### By Value (`my_fn(x)`)
+
+- **Stack types** (`i32`, `bool`, `char`): copied, so the original stays valid.
+- **Heap types** (`String`, `Vec`): moved. Ownership transfers, and the original variable becomes invalid.
+
+### By Reference / Borrowing (`&x` or `&mut x`)
+
+- Passes a pointer without transferring ownership, so the original variable stays alive.
+- **`&x`:** read-only borrow. Any number of readers is allowed.
+- **`&mut x`:** exclusive read/write borrow. Only one mutable reference at a time. Requires `x` to be declared `mut`, and the call site must write `&mut` explicitly.
+
+## 9. `String` vs. `&str`
+
+- **`String`:** owned, growable, heap-allocated text (`String::new()`). Use it when the size isn't known at compile time, such as user input.
+- **`&str`:** borrowed, read-only view (slice) into existing text (`"The letter e"`, `answer.trim()`).
+
+## 10. `std::io` & Loop Mechanics
+
+- **`loop { ... break; }`:** runs forever until `break` is reached.
+- **`io::stdin().read_line(&mut answer)`:** mutably borrows `answer` to append user input (including the `\n`). It returns a `Result`, handled with `.expect(...)`.
+- **Fresh `String` per iteration + `.trim()`:** creating `String::new()` inside the loop stops input from piling onto old guesses. `.trim()` strips the `\n` so the `&str` compares cleanly with `==`.
