@@ -83,3 +83,15 @@ $$C = (F - 32) \times \frac{5}{9}$$
 - **`loop { ... break; }`:** runs forever until `break` is reached.
 - **`io::stdin().read_line(&mut answer)`:** mutably borrows `answer` to append user input (including the `\n`). It returns a `Result`, handled with `.expect(...)`.
 - **Fresh `String` per iteration + `.trim()`:** creating `String::new()` inside the loop stops input from piling onto old guesses. `.trim()` strips the `\n` so the `&str` compares cleanly with `==`.
+
+## 11. Vectors & Slices
+
+- **`Vec<T>` & `.push(val)`:** growable heap list. `.push()` appends to the end and takes ownership of `val`.
+- **`&mut Vec<T>` vs. `&[T]`:** `&mut Vec<T>` allows changing the length and elements. `&[T]` is a read-only slice, a `(ptr, len)` fat pointer viewing contiguous elements.
+- **Deref coercion:** Rust automatically converts `&Vec<String>` to `&[String]`, and `&String` to `&str`, at zero runtime cost.
+- **Indexing (`&slice[index]`):** indices are always `usize`. The `&` borrows the element instead of moving it out of the slice.
+
+## 12. `pub` & `{:?}`
+
+- **`pub`:** exposes functions in `src/lib.rs` to callers.
+- **`{:?}`:** Debug formatting, required to print collections like `Vec`.
