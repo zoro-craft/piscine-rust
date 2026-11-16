@@ -45,3 +45,7 @@ pub fn sum(a: u8, b: u8) -> u8 {
 2. Write `pub fn ...` functions in `src/lib.rs`.
 3. Create `src/main.rs` with `use <name>::*;` and a `fn main()` to test locally.
 4. Run `cargo run` inside the project directory (compiles to `target/debug/` and executes).
+
+## 5. Formula: Fahrenheit to Celsius
+
+$$C = (F - 32) \times \frac{5}{9}$$
