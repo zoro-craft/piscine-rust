@@ -1,5 +1,5 @@
 pub fn initials(names: Vec<&str>) -> Vec<String> {
-    return names.into_iter()
+    return names.iter()
     .map(|&name| {
         //split it
         name
