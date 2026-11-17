@@ -1,14 +1,15 @@
 pub fn first_subword(mut s: String) -> String {
-    let mut newStr = String::new();
+    let mut new_str = String::new();
     for (i, c) in s.char_indices() {
-        if (i == 0) {
-            newStr.push(c);
+        if i == 0 {
+            new_str.push(c);
             continue;
         }
-        if (c.is_uppercase() || c == '_'){
+        if c.is_uppercase() || c == '_'{
             break;
         }
-        newStr.push(c);
+        new_str.push(c);
     }
-    return newStr;
+     s = new_str;
+    return s;
 }
