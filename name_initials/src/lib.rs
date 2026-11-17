@@ -1,15 +1,15 @@
 pub fn initials(names: Vec<&str>) -> Vec<String> {
-    return names.iter()
-    .map(|&name| {
-        //split it
-        let mut out = String::with_capacity(name.len());
-        for word in name.split(' ') {
-            if !out.is_empty() {
-                out.push(' ');
-            }
-            out.push(word.chars().nth(0).unwrap());
-            out.push('.');
-        }
-        out
-    }).collect();
-}
+     names.
+    iter()
+    .map(|&full_name| {
+        full_name.split(' ')
+        .map(|word| {
+            let first_letter = word.chars().nth(0).unwrap();
+             let mut initial = first_letter.to_string();
+             initial.push('.');
+             return initial;
+        }).collect::<Vec<String>>()
+        .join(" ")
+    
+    }).collect()
+    }
