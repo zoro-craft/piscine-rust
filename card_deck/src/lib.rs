@@ -1,29 +1,25 @@
-#[derive(Debug, Clone, Copy, PartialEq)]
+use rand::Rng;
+
+#[derive(Debug, PartialEq)]
 pub enum Suit {
     Heart,
     Diamond,
     Spade,
     Club,
 }
-
-#[derive(Debug, Clone, Copy, PartialEq)]
+#[derive(Debug, PartialEq)]
 pub enum Rank {
     Ace,
-    Number(u8),
-    Jack,
-    Queen,
     King,
-}
-
-#[derive(Debug)]
-pub struct Card {
-    pub suit: Suit,
-    pub rank: Rank,
+    Queen,
+    Jack,
+    Number(u8),
 }
 
 impl Suit {
     pub fn random() -> Suit {
-        Suit::translate(rand::random_range(1..=4))
+        let rng = rand::thread_rng().gen_range(1..=4);
+        Suit::translate(rng)
     }
 
     pub fn translate(value: u8) -> Suit {
@@ -31,7 +27,7 @@ impl Suit {
             1 => Suit::Heart,
             2 => Suit::Diamond,
             3 => Suit::Spade,
-            4 => Suit::Club,
+            4 => Self::Club,
             _ => panic!("invalid suit"),
         }
     }
@@ -39,13 +35,22 @@ impl Suit {
 
 impl Rank {
     pub fn random() -> Rank {
-        Rank::translate(rand::random_range(1..=13))
+        let rng = rand::thread_rng().gen_range(1..=13);
+        Rank::translate(rng)
     }
 
     pub fn translate(value: u8) -> Rank {
         match value {
             1 => Rank::Ace,
-            2..=10 => Rank::Number(value),
+            2 => Rank::Number(2),
+            3 => Rank::Number(2),
+            4 => Rank::Number(2),
+            5 => Rank::Number(2),
+            6 => Rank::Number(2),
+            7 => Rank::Number(2),
+            8 => Rank::Number(2),
+            9 => Rank::Number(2),
+            10 => Rank::Number(2),
             11 => Rank::Jack,
             12 => Rank::Queen,
             13 => Rank::King,
@@ -53,7 +58,16 @@ impl Rank {
         }
     }
 }
+#[derive(Debug, PartialEq)]
+
+pub struct Card {
+    pub suit: Suit,
+    pub rank: Rank,
+}
 
 pub fn winner_card(card: &Card) -> bool {
-    card.suit == Suit::Spade && card.rank == Rank::Ace
+    if card.suit == Suit::Spade && card.rank == Rank::Ace {
+        return true;
+    }
+    return false;
 }
